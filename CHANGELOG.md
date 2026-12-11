@@ -1,3 +1,9 @@
+## [1.4.0-dev.1](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-11)
+
+### ✨ New Features
+
+* **CK Zombies - Stop requests to dead servers:** Delete dead SDK classes ([b9da2a6](https://github.com/ComoEstaisAmigos/morphe-patches/commit/b9da2a655ca9a93f037e04b5651d7aa015005872))
+
 ## [1.3.0](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.2.0...v1.3.0) (2026-11-23)
 
 ### 🐛 Bug Fixes
