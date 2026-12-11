@@ -28,11 +28,11 @@ private val PATCHES = listOf(
 
 class PatchListTest {
     @Test
-    fun `every Origins patch is on by default`() {
+    fun `cheat patches start off and the rest start on`() {
         assertEquals(
             mapOf(
-                "Unlimited ammo" to true,
-                "Unlimited currency" to true,
+                "Unlimited ammo" to false,
+                "Unlimited currency" to false,
                 "Disable telemetry" to true,
                 "Modern Android compatibility" to true,
                 "Play intro once" to true,
