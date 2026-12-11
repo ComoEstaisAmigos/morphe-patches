@@ -1,3 +1,9 @@
+## [1.4.0-dev.2](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-11)
+
+### ✨ New Features
+
+* **CKZ Origins - Disable telemetry:** Delete telemetry and store SDK classes ([c98cb60](https://github.com/ComoEstaisAmigos/morphe-patches/commit/c98cb60cab0a1a498a43129fa3589dc87a9aabd5))
+
 ## [1.4.0-dev.1](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
