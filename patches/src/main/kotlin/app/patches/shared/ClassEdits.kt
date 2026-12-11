@@ -95,15 +95,6 @@ internal fun removeExactClasses(types: Collection<String>): Int {
     return removeClasses(wanted)
 }
 
-/**
- * Emptied SDK URL constants stay in the original DEX string pool if that file is
- * reused. Making every class mutable drops it so DexPool writes the strings.
- */
-internal fun rewriteOriginalDexThroughDexPool() {
-    val types = buildList { classDefForEach { add(it.type) } }
-    for (type in types) mutableClassDefBy(type)
-}
-
 internal fun MutableClass.addStub(
     name: String,
     parameters: List<String> = emptyList(),
