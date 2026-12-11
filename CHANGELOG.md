@@ -1,3 +1,9 @@
+## [1.4.0-dev.4](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-11)
+
+### ✨ New Features
+
+* **Dead Crossing - Disable telemetry:** Skip the notification question ([b8a4413](https://github.com/ComoEstaisAmigos/morphe-patches/commit/b8a44131c0143c860b5bed693c3eadf2d9a49051))
+
 ## [1.4.0-dev.3](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-11)
 
 ### ✨ New Features
