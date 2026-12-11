@@ -21,6 +21,8 @@ import app.morphe.patcher.patch.patch
  * Boot SDK invokes are removed rather than stubbed: remaining bytecode must not name
  * the deleted types. NetUtils methods return without leftover AdsTransport refs.
  * FIRSTPASS_URLS rewrites the UTF-16 Feelingtouch hosts C# GETs on its own.
+ * NOTIFICATION_PROMPT returns from FTNotificationEnable.Show, so the first-launch
+ * notification question never opens.
  * UNITY_HWSTATS zeros `stats.unity3d.com/HWStats.cgi` on [NativeEdits.UNITY_PROXY]
  * after Modern Android copies the real library there.
  */
@@ -43,7 +45,7 @@ val disableTelemetryPatch = patch(
         stubActivityAdMethods()
         emptyTelemetrySdks()
         stubStoreDownloadLinks()
-        applyByteEdits(DllEdits.FIRSTPASS_PATH, DllEdits.HOSTS + DllEdits.FIRSTPASS_URLS, ORIGINAL_APK)
+        applyByteEdits(DllEdits.FIRSTPASS_PATH, DllEdits.FIRSTPASS, ORIGINAL_APK)
         applyByteEdits(NativeEdits.UNITY_PROXY, NativeEdits.UNITY_HWSTATS, ORIGINAL_APK)
         document("AndroidManifest.xml").use { document ->
             removeMetaData(document, TELEMETRY_META_KEYS)
