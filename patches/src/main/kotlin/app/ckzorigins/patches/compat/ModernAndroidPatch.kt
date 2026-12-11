@@ -10,8 +10,6 @@ import app.adebisi.patches.shared.makeBindExplicit
 import app.adebisi.patches.shared.requireStockNative
 import app.adebisi.patches.shared.setTargetSdk
 import app.morphe.patcher.util.returnEarly
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
@@ -43,24 +41,12 @@ val modernAndroidPatch = patch(
         applyByteEdits(NativeEdits.GWALLET, NativeEdits.SERIAL_ID + NativeEdits.JNI_GUARDS, ORIGINAL_APK)
         makeBindExplicit(BindMarketBillingServiceFingerprint)
         makeBindExplicit(LicenseCheckAccessFingerprint)
-        skipExpansionSizeCheck(ExpansionFileExistsFingerprint.method)
         stubMobileAppTrackerDeviceIds()
         UnityDeviceIdFingerprint.method.returnEarly("")
         zeroPlayHavenWorldWritableIfPresent()
 
         document("AndroidManifest.xml").use { setTargetSdk(it) }
     }
-}
-
-/** Same as the hand-packaged APK: return File.exists() and skip the expansion size check. */
-private fun skipExpansionSizeCheck(method: MutableMethod) {
-    val exists = ExpansionFileExistsFingerprint.instructionMatches[0]
-    val move = method.getInstruction(exists.index + 1)
-    if (move.opcode != Opcode.MOVE_RESULT) {
-        throw PatchException("${method.name}: expected move-result after File.exists")
-    }
-    val dest = (move as OneRegisterInstruction).registerA
-    method.addInstruction(exists.index + 2, "return v$dest")
 }
 
 /**
