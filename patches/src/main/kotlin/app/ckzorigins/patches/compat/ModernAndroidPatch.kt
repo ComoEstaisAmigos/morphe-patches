@@ -1,5 +1,6 @@
 package app.ckzorigins.patches.compat
 
+import app.ckzorigins.patches.mono.LICENSE_CHECKER
 import app.ckzorigins.patches.mono.gluBackupPatch
 import app.ckzorigins.patches.mono.stubMobileAppTrackerDeviceIds
 import app.ckzorigins.patches.nativelib.NativeEdits
@@ -13,7 +14,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
-import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
@@ -40,7 +41,7 @@ val modernAndroidPatch = patch(
         requireStockNative(NativeEdits.GWALLET, NativeEdits.GWALLET_SHA256, "Glu", ORIGINAL_APK)
         applyByteEdits(NativeEdits.GWALLET, NativeEdits.SERIAL_ID + NativeEdits.JNI_GUARDS, ORIGINAL_APK)
         makeBindExplicit(BindMarketBillingServiceFingerprint)
-        makeBindExplicit(LicenseCheckAccessFingerprint)
+        makeLicenseBindExplicitIfPresent()
         stubMobileAppTrackerDeviceIds()
         UnityDeviceIdFingerprint.method.returnEarly("")
         zeroPlayHavenWorldWritableIfPresent()
@@ -50,12 +51,22 @@ val modernAndroidPatch = patch(
 }
 
 /**
- * Disable telemetry empties PlayHaven, so the Context constructor is gone and the
- * MODE_WORLD_WRITEABLE write cannot run. When telemetry is off the original method is
- * still here and needs the same const/4 2 -> 0 edit as the hand-packaged APK.
+ * Disable telemetry deletes Play LVL, so [LicenseCheckAccessFingerprint] would miss.
+ * Billing still needs the setPackage bind; licensing does not. Skip when the class is gone.
  */
-private fun zeroPlayHavenWorldWritableIfPresent() {
-    val init = mutableClassDefBy("Lcom/playhaven/src/common/PHAPIRequest;").methods.find {
+internal fun makeLicenseBindExplicitIfPresent() {
+    mutableClassDefByOrNull(LICENSE_CHECKER) ?: return
+    makeBindExplicit(LicenseCheckAccessFingerprint)
+}
+
+/**
+ * Disable telemetry deletes PlayHaven, so PHAPIRequest is gone and the
+ * MODE_WORLD_WRITEABLE write cannot run. When telemetry is off the original method is
+ * still here and needs const/4 2 -> 0 (MODE_PRIVATE).
+ * `mutableClassDefBy` throws if the class is missing; this lookup must be nullable.
+ */
+internal fun zeroPlayHavenWorldWritableIfPresent() {
+    val init = mutableClassDefByOrNull("Lcom/playhaven/src/common/PHAPIRequest;")?.methods?.find {
         it.name == "<init>" &&
             it.parameterTypes.map { p -> p.toString() } == listOf("Landroid/content/Context;") &&
             it.implementation != null
@@ -63,7 +74,7 @@ private fun zeroPlayHavenWorldWritableIfPresent() {
     zeroWorldWritableMode(init)
 }
 
-/** Same in-place edit as the hand-packaged APK: MODE_WORLD_WRITEABLE (2) becomes MODE_PRIVATE (0). */
+/** MODE_WORLD_WRITEABLE (2) becomes MODE_PRIVATE (0). */
 private fun zeroWorldWritableMode(method: MutableMethod) {
     val insns = method.implementation?.instructions
         ?: throw PatchException("${method.definingClass}->${method.name} has no code")
