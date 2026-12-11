@@ -1,3 +1,9 @@
+## [1.4.0-dev.5](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2026-12-11)
+
+### ✨ New Features
+
+* **Dead Crossing - Disable telemetry:** Delete the Youmi SDK classes ([6fff2e0](https://github.com/ComoEstaisAmigos/morphe-patches/commit/6fff2e0f83102c5903d071eb5c7d737614b29568))
+
 ## [1.4.0-dev.4](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-11)
 
 ### ✨ New Features
