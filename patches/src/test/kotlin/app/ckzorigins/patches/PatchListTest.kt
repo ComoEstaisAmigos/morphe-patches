@@ -121,8 +121,7 @@ class PatchListTest {
         assertEquals(zombiesUnusedPermissionsPatch.description, unusedPermissionsPatch.description)
         val telemetry = disableTelemetryPatch.description!!
         assertEquals(
-            "Stops the game from sending usage data to analytics and ad services, " +
-                "and from contacting Glu's servers at launch.",
+            "Stops the game from sending usage data to analytics and ad services.",
             telemetry,
         )
         assertFalse("backup" in telemetry, disableTelemetryPatch.name)
