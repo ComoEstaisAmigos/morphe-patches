@@ -1,3 +1,9 @@
+## [1.4.0-dev.3](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-11)
+
+### ✨ New Features
+
+* **Dead Crossing - Disable telemetry:** Delete ad SDK classes ([7e8aa7f](https://github.com/ComoEstaisAmigos/morphe-patches/commit/7e8aa7fdd7650efd1bea4766a7b0f7b9a36713fb))
+
 ## [1.4.0-dev.2](https://github.com/ComoEstaisAmigos/morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-11)
 
 ### ✨ New Features
