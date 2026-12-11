@@ -49,6 +49,8 @@ class EmptyTelemetrySdksEval {
         assertTrue(ADS_TRANSPORT_CONFIG in FEELINGTOUCH_REMOVE)
         assertTrue(TELEMETRY_SDK_PREFIXES.none { it.first.startsWith("Lcom/feelingtouch/rpc/") })
         assertEquals(6, DllEdits.FIRSTPASS_URLS.size)
+        assertEquals("2a", DllEdits.NOTIFICATION_PROMPT.single().new.toHex())
+        assertTrue(DllEdits.NOTIFICATION_PROMPT.single() in DllEdits.FIRSTPASS)
         assertTrue(
             DllEdits.FIRSTPASS_URLS.count {
                 "ads.feelingtouch.com".toByteArray(Charsets.UTF_16LE).toHex() in it.old.toHex()
