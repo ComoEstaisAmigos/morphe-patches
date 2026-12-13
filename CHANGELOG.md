@@ -1,3 +1,17 @@
+## [1.3.0](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **CK Zombies - Stop requests to dead servers:** Drop emptied SDK hosts from the DEX string pool ([993a8a6](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/993a8a6b39168775907c83a26c49daf07a9c24ff))
+* **CKZ Origins - Disable telemetry:** Drop emptied SDK hosts from the DEX string pool ([ec2876d](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/ec2876d707c31fbc778194c56e0ad3420dde6f34))
+
+### ✨ New Features
+
+* **Dead Crossing:** Add `Disable telemetry` patch ([dca2882](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/dca2882048e7df4948cd163021ce2a0cb5460ae9))
+* **Dead Crossing:** Add `Modern Android compatibility` patch ([a073ec1](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/a073ec1626c32c3a59fbc51bc9d241653ee50a89))
+* **Dead Crossing:** Add `Remove unused permissions` patch ([5770e8a](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/5770e8a446639a47cb089d1478b0f525c1b9f0dd))
+* **Dead Crossing:** Add `Unlimited currency` patch ([f39ee84](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/f39ee845fc4bd1ebf435660a471c2fe85c26e173))
+
 ## [1.3.0-dev.1](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/compare/v1.2.0...v1.3.0-dev.1) (2026-12-13)
 
 ### 🐛 Bug Fixes
