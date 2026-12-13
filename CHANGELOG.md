@@ -1,3 +1,11 @@
+## [1.2.0](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-13)
+
+### ✨ New Features
+
+* **CK Zombies:** Add `Disable explosion shake` patch ([80dfa28](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/80dfa28c09001cb7e9d302ade7d26920224c7a9c))
+* **CK Zombies:** Add `Unlimited ammo` patch ([e256298](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/e256298da8b0082cddee6103eca106835731afb0))
+* **CKZ Origins - Unlimited ammo:** Show the HUD RELOAD alert and 0 ammo during reload ([e40f006](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/e40f00686295e804bc203eb3b113573db38e08e4))
+
 ## [1.2.0-dev.1](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-13)
 
 ### ✨ New Features
