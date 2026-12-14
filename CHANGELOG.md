@@ -1,3 +1,13 @@
+## [1.4.0](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-14)
+
+### ✨ New Features
+
+* **CK Zombies - Stop requests to dead servers:** Delete dead SDK classes ([0469ba4](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/0469ba4683f6a86e8518b301f7724fb688418675))
+* **CKZ Origins - Disable telemetry:** Delete telemetry and store SDK classes ([7907831](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/79078312282bc5f8005dab14f4b74eda04da66be))
+* **Dead Crossing - Disable telemetry:** Delete ad SDK classes ([dfd84ac](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/dfd84ac83fd1675bf173b327685e60718d34fb3f))
+* **Dead Crossing - Disable telemetry:** Delete the Youmi SDK classes ([5653939](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/5653939b5d323b77a38c8a3d1a766ae6255bd200))
+* **Dead Crossing - Disable telemetry:** Skip the notification question ([2871366](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/commit/2871366310167e7cb95772c61cea6fc4ff1c537d))
+
 ## [1.4.0-dev.1](https://github.com/ComoEstaisAmigos/adebisi-morphe-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
