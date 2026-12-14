@@ -57,7 +57,7 @@ jobs:
           } > "$HOME/.gradle/gradle.properties"
 
       # Semantic release runs its own Gradle build command.
-      # Only main will generate a release as specified by .releaserc
+      # Push runs only on main. Dispatch manually on dev to create prereleases.
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
         id: release
